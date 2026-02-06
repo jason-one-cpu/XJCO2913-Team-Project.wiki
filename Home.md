@@ -10,4 +10,4 @@ We are building a web application that helps users identify bias in news article
 
 - [Team Members](https://github.com/jason-one-cpu/XJCO2913-Team-Project/wiki/Team-Members)
 - [Meeting Minutes](https://github.com/jason-one-cpu/XJCO2913-Team-Project/wiki/Meeting-Minutes)
-- [Sprint 1 Plan](https://github.com/jason-one-cpu/XJCO2913-Team-Project/wiki/Sprint-1)
+- [Sprint 1](https://github.com/jason-one-cpu/XJCO2913-Team-Project/wiki/Sprint-1)
