@@ -8,7 +8,7 @@ We are building a web application that helps users identify bias in news article
 
 ## Navigation
 
-- [Team Members]()
+- [Team Members](https://github.com/jason-one-cpu/XJCO2913-Team-Project/wiki/Team-Members)
 - [Meeting Minutes]()
 - [Sprint 1 Plan]()
 - [Architecture Design]()
