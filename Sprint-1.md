@@ -4,23 +4,27 @@
 
 ### Backlog for Sprint 1
 
-| **Task ID** | **Description**                         | **Assigned To** | **Status**  |
-| ----------- | --------------------------------------- | --------------- | ----------- |
-| 1           | Initialize Repository & Flask structure | Sun             | In Progress |
-| 2           | Research BERT model loading             | Webb            | In Progress |
-| 3           | Design UI Wireframe                     | sfd23           | In Progress |
-| 4           | Set up Team Wiki                        | All             | Done        |
+| **Task ID** | **Description**                         | **Assigned To** | **Status** |
+| ----------- | --------------------------------------- | --------------- | ---------- |
+| 1           | Initialize Repository & Flask structure | Sun             | Done       |
+| 2           | Research BERT model loading             | Webb            | Done       |
+| 3           | Design UI Wireframe                     | sfd23           | Done       |
+| 4           | Set up Team Wiki                        | All             | Done       |
 
 ### Definition of Done
 
-- The Github repo is created.
-- Everyone can clone and run the code locally.
-- The basic Flask app runs and shows a welcome page.
+- [x] The Github repo is created with `main` and `develop` branches.
+- [x] Python virtual environment requirements are frozen in `requirements.txt`.
+- [x] The basic Flask app runs and renders the homepage.
+- [x] The BERT model loads successfully in the console logs.
 
 # Initial Design of the Project
 
-### Concept
-A simple 3-tier web application where users input text, and the backend returns a bias score.
+### Architecture Concept
+We followed a Model-View-Controller (MVC) pattern adapted for Flask:
+1.  **View**: HTML/Bootstrap templates in `app/templates/`.
+2.  **Controller**: Flask routes in `app/routes.py` handle the request.
+3.  **Model**: A dedicated `NewsBert` class in `app/models/` handles the AI inference.
 
 ### Data Flow
 1.  User Input: Text box on Homepage.
@@ -33,12 +37,33 @@ A simple 3-tier web application where users input text, and the backend returns 
 ```text
 XJCO2913-Team-Project/
 ├── app/
-│   ├── routes.py      # Flask endpoints
-│   ├── model.py       # BERT loading logic (Webb)
-│   └── templates/     # HTML files (sfd23)
-└── run.py
+│   ├── __init__.py
+│   ├── routes.py
+│   ├── models/
+│   │   ├── __init__.py
+│   │   └── bert_loader.py
+│   ├── static/
+│   └── templates/
+│       ├── base.html
+│       └── index.html
+├── run.py
+└── requirements.txt
 ```
 
 # Sprint 1 Outcomes
 
-to do
+### Summary
+
+Our team successfully completed all planned tasks for Sprint 1. We now have a working application skeleton.
+
+Here is our Running Application (only homepage now):
+
+![Sprint 1 homepage](url)
+
+### Retrospective
+
+- **What went well**: The decision to split tasks by layers (Frontend/Backend/Model) worked great. Gitflow prevented merge conflicts.
+- **Challenges**: We realized the model file is too large for GitHub, so we added it to `.gitignore`. We need to document how to download the model for new developers.
+
+
+
