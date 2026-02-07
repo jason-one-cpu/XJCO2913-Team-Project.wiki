@@ -56,9 +56,15 @@ XJCO2913-Team-Project/
 
 Our team successfully completed all planned tasks for Sprint 1. We now have a working application skeleton.
 
+### Results Display
+
 Here is our Running Application (only homepage now):
 
-![Sprint 1 homepage](url)
+![Sprint 1 homepage](https://github.com/jason-one-cpu/XJCO2913-Team-Project/blob/develop/docs/imgs/Sprint-1-homepage.png?raw=true)
+
+The milestone of Sprint 1 has been 100% completed!
+
+![milestone-1](https://github.com/jason-one-cpu/XJCO2913-Team-Project/blob/develop/docs/imgs/Sprint-1-milestone.png?raw=true)
 
 ### Retrospective
 
