@@ -20,3 +20,4 @@ By contrast, our approach uses a specialized BERT model trained specifically on 
 - [Meeting Minutes](https://github.com/jason-one-cpu/XJCO2913-Team-Project/wiki/Meeting-Minutes)
 - [Sprint 1](https://github.com/jason-one-cpu/XJCO2913-Team-Project/wiki/Sprint-1)
 - [Sprint 2](https://github.com/jason-one-cpu/XJCO2913-Team-Project/wiki/Sprint-2)
+- [Sprint 3](https://github.com/jason-one-cpu/XJCO2913-Team-Project/wiki/Sprint-3)
