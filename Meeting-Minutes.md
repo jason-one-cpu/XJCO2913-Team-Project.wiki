@@ -91,3 +91,26 @@ However, we raised some problems:
 2.  **AI-Model**: Find and swap to a 3-class model (Positive/Negative/Neutral) (Webb).
 3.  **Frontend**: Render the text with dynamic background colors (sfd23).
 
+
+
+## Meeting 04: Sprint 3 Review & Final Push
+
+**Date:** 2026-02-11
+**Attendees:** Sun, Webb, sfd23
+**Type:** Online
+
+### (1) Sprint 3 Review
+* **sfd23**: Showed the new UI with the "Spectrum" visualization.
+* **Webb**: The tooltip following the mouse is super smooth. The opacity logic (darker color = higher confidence) makes it look very professional.
+* **Sun**: The sentence splitting on the backend works perfectly with the frontend loop. No bugs found so far in manual testing.
+* **Conclusion**: Feature development is complete. The app is ready.
+
+### (2) Gap Analysis
+* **Sun**: We still have two tasks to complete
+    1.  **Testing**: We need to implement automated tests.
+    2.  **Wiki Documentation**: We need an User-Manual section.
+
+### (3) Action Plan
+* **Sun**: I will set up the `unittest` framework and write API tests for the backend.
+* **Webb**: I'll add a test for the Model loader to prove FinBERT loads correctly.
+* **sfd23**: I'll test the Web App on different browsers and start writing the User Manual on Wiki.
