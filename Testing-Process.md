@@ -1,4 +1,4 @@
-# Testing Process
+# Testing Process of News Spectrum
 
 To ensure News-Spectrum is reliable and bug-free, we divided our testing into three parts:
 
