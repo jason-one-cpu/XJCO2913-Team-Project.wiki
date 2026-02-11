@@ -1,6 +1,6 @@
 # Architecture (Design Description) & Data Design
 
-This document outlines the technical design of News Spectrum. It explains how the system is structured (Architecture) and how data flows among the frontend, backend and model (Data Modeling).
+This document outlines the technical design of News Spectrum. It explains how the system is structured (Architecture) and how data flows among the frontend, backend and the AI Engine (Data Modeling).
 
 ## 1 Design Description (Architecture)
 
