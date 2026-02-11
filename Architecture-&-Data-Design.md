@@ -2,7 +2,6 @@
 
 This document outlines the technical design of News Spectrum. It explains how the system is structured (Architecture) and how data flows between the frontend and backend (Data Model).
 
----
 
 ## 1 Design Description (Architecture)
 
@@ -76,8 +75,6 @@ graph TD
 5.  **FinBERT** returns Label & Score.
 6.  **Backend** packs results into a JSON List -> Returns to Frontend.
 7.  **Frontend** loops through list -> Creates HTML elements -> Displays result.
-
----
 
 
 
