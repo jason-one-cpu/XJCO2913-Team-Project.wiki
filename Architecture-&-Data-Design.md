@@ -2,7 +2,6 @@
 
 This document outlines the technical design of News Spectrum. It explains how the system is structured (Architecture) and how data flows between the frontend and backend (Data Model).
 
-
 ## 1 Design Description (Architecture)
 
 We followed a standard Model-View-Controller (MVC) pattern, adapted for a modern AI-powered web application. The system is designed to be stateless, meaning we analyze text without storing user data, which simplifies the architecture and protects user privacy.
@@ -80,9 +79,11 @@ graph TD
 
 ## 2 Data Modelling
 
-Since News-Spectrum is a privacy-focused tool, we do not use a persistent database. However, the Data Structure passed between our services is strictly defined to ensure stability.
+Since News-Spectrum is a privacy-focused tool, we do not use a persistent database. However, our "Data Model" is defined by the strict data contracts between our three main layers: the Client (Frontend), the Server (Backend), and the AI Engine (BERT Model).
 
-We treat our API Contract as our data model. The sequence diagram below illustrates the detailed data processing procedure.
+We enforce these contracts to ensuring that the frontend display is decoupled from the backend logic, and the backend logic is decoupled from the specific AI model used.
+
+The sequence diagram below illustrates the detailed data processing procedure.
 
 ```mermaid
 sequenceDiagram
@@ -122,31 +123,37 @@ sequenceDiagram
     FE-->>User: Display Spectrum Visualization
 ```
 
-### 2.1 Request Object (Frontend to Backend)
-When the client sends a request to the `/predict` endpoint, the data must follow this format:
+### 2.1 Frontend-Backend Interface
 
-| Field | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `text` | String | Yes | The raw news article or text segment to be analyzed. Must not be empty. |
+This interface uses JSON over HTTP. It manages the communication between the user's browser and the Flask server.
 
-**Example JSON Payload:**
+#### 2.1.1 Request Payload (Client -> Server)
+
+When the user clicks "Analyze", the frontend sends a `POST` request to the `/predict` endpoint.
+
+| **Field** | **Type** | **Required** | **Description**                                   |
+| --------- | -------- | ------------ | ------------------------------------------------- |
+| `text`    | String   | Yes          | The raw, full-length news article to be analyzed. |
+
+**Example JSON:**
+
 ```json
 {
   "text": "The economy is growing fast. However, inflation remains a problem."
 }
 ```
 
-### 2.2 Response Object (Backend to Frontend)
+#### 2.1.2 Response Payload (Server -> Client)
 
-The server returns a List (Array) of objects. Each object represents one analyzed sentence. This structured output allows the frontend to render the "Spectrum" visualization granularly.
+The server processes the text and returns a List (Array) of objects. Each object represents one analyzed sentence. This structure allows the frontend to render the "Spectrum" visualization granularly.
 
-| **Field**  | **Type**      | **Description**                                              |
-| ---------- | ------------- | ------------------------------------------------------------ |
-| `sentence` | String        | The original sentence text (preserved for display).          |
-| `label`    | Enum (String) | The sentiment classification. Possible values: `POSITIVE`, `NEGATIVE`, `NEUTRAL`. |
-| `score`    | Float         | The confidence score of the model, ranging from 0.0 to 1.0.  |
+| **Field**  | **Type** | **Description**                                              |
+| ---------- | -------- | ------------------------------------------------------------ |
+| `sentence` | String   | The segmented sentence text (preserved for display).         |
+| `label`    | String   | The sentiment classification. Values: `POSITIVE`, `NEGATIVE`, `NEUTRAL`. |
+| `score`    | Float    | The confidence score (0.0 - 1.0) used to calculate opacity.  |
 
-**Example JSON Response:**
+**Example JSON:**
 
 ```json
 [
@@ -163,8 +170,31 @@ The server returns a List (Array) of objects. Each object represents one analyze
 ]
 ```
 
-### 2.3 Data Type Design Decisions
+### 2.2 Backend-Model Interface (Internal Pipeline)
 
-- **Why a List?** We chose to return a list of sentences rather than a single document score because our "Spectrum" feature requires sentence-level highlighting.
-- **Why Float for Score?** We keep the raw float (e.g., `0.9421`) instead of rounding it on the server. This gives the frontend designer the flexibility to adjust the color opacity threshold without changing the backend code.
-- **Neutral Class**: We explicitly included `NEUTRAL` in our data model (Sprint 3 update) to distinguish objective facts from biased opinions.
+This interface is implemented as a Python Function Call within the `NewsBert` class. Although it is internal, we treat it as a strict data contract. This allows us to swap the underlying AI model without breaking the backend application logic, as long as the output format remains consistent.
+
+#### 2.2.1 Model Input (Backend -> AI)
+
+After the Sentence Splitter breaks down the full article, the backend passes individual sentences to the model one by one.
+
+- **Input Data**: A single string (Sentence).
+- **Constraint**: The string length should be under 512 tokens (handled by the `Transformers` pipeline's truncation).
+
+#### 2.2.2 Model Output (AI -> Backend)
+
+The `NewsBert.predict()` method returns a standardized dictionary, regardless of the raw output format of the underlying Hugging Face pipeline.
+
+| **Key** | **Type** | **Description**                                              |
+| ------- | -------- | ------------------------------------------------------------ |
+| `label` | String   | Standardized to uppercase (`POSITIVE`, `NEGATIVE`, `NEUTRAL`) to ensure frontend compatibility. |
+| `score` | Float    | The raw probability score from the softmax layer.            |
+
+**Internal Data Structure Example:**
+
+```Python
+{
+    "label": "NEUTRAL",
+    "score": 0.9876
+}
+```
