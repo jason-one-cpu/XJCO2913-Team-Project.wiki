@@ -1,6 +1,6 @@
 # Architecture (Design Description) & Data Design
 
-This document outlines the technical design of News Spectrum. It explains how the system is structured (Architecture) and how data flows between the frontend and backend (Data Model).
+This document outlines the technical design of News Spectrum. It explains how the system is structured (Architecture) and how data flows among the frontend, backend and model (Data Modeling).
 
 ## 1 Design Description (Architecture)
 
@@ -77,7 +77,7 @@ graph TD
 
 
 
-## 2 Data Modelling
+## 2 Data Modeling
 
 Since News-Spectrum is a privacy-focused tool, we do not use a persistent database. However, our "Data Model" is defined by the strict data contracts between our three main layers: the Client (Frontend), the Server (Backend), and the AI Engine (BERT Model).
 
