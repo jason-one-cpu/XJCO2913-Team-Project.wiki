@@ -3,7 +3,7 @@
 To ensure News-Spectrum is reliable and bug-free, we divided our testing into three parts:
 
 1. **Unit Testing**: Checking the backend code and AI model logic.
-2. **Frontend Compatibility**: Making sure the UI looks good on different screens.
+2. **Frontend Compatibility Testing**: Making sure the UI looks good on different screens.
 3. **Functional Testing**: Verifying that all features work as expected for the user.
 
 ------
