@@ -1,19 +1,19 @@
-## Our Team
+# Our Team
 
-**Sun (Team Leader)**
+## Sun Zixuan (Team Leader)
 
-- **Role**: Backend Developer & Project Manager.
-- **Belbin Type**: Coordinator
-- **Responsibilities**: Managing the repo, setting up Flask, and handling API routes.
+**Role:** Backend Developer and Project Coordinator  
+**Belbin Type:** Chair (CH) and Company Worker (CW)  
+**Responsibilities:** Managing the repository structure, coordinating sprint tasks, supporting backend planning, and helping turn team decisions into practical work items.
 
-**Webb**
+## webb
 
-- **Role**: AI/Algorithm Engineer.
-- **Belbin Type**: Specialist
-- **Responsibilities**: Training the BERT model and integrating it with the backend.
+**Role:** Technical Research and Design Support  
+**Belbin Type:** Plant (PL) and Resource Investigator (RI)  
+**Responsibilities:** Exploring technical options, contributing creative ideas for the e-scooter system, supporting architecture and design discussion, and researching suitable tools or frameworks.
 
-**sfd23**
+## sfd23
 
-- **Role**: Frontend Developer & UI Designer.
-- **Belbin Type**: Completer Finisher.
-- **Responsibilities**: Designing the web interface and visualizing the data.
+**Role:** Documentation and Quality Support  
+**Belbin Type:** Team Worker (TW) and Completer/Finisher (CF)  
+**Responsibilities:** Supporting team communication, maintaining documentation quality, checking sprint records for completeness, and helping ensure that tasks and materials are finished carefully.
