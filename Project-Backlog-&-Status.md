@@ -1,52 +1,33 @@
-# Final Project Backlog & Status Report
+# Sprint 1 Outcomes
 
-Our project has a backlog and corresponding outcomes for each Sprint phase:
+## Summary
 
-- [Sprint 1](https://github.com/jason-one-cpu/XJCO2913-Team-Project/wiki/Sprint-1)
-- [Sprint 2](https://github.com/jason-one-cpu/XJCO2913-Team-Project/wiki/Sprint-2)
-- [Sprint 3](https://github.com/jason-one-cpu/XJCO2913-Team-Project/wiki/Sprint-3)
+Sprint 1 focused on setting up the project environment and documenting the team's initial design direction.
 
-This page summarizes the complete life-cycle of the News-Spectrum project. It lists all requirements we tracked during development.
+## Completed Work
 
-## 1. Project Initialization
+- repository structure prepared
+- README created
+- documentation pages for Sprint 1 created
+- initial team role allocation discussed
+- initial design direction recorded
 
-- [x] Initialize Git repository with `main` and `develop` branches. 
-- [x] Set up Python Flask project structure. 
-- [x] Define project requirements and select tech stack (Python/Flask/BERT). 
-- [x] Create initial `README.md` and `.gitignore` files. 
+## Work Still in Progress
 
-## 2. Core Features
+- final technology stack confirmation
+- detailed architecture decisions
+- implementation of the first product features
+- test strategy definition
 
-- [x] Implement `distilbert` sentiment analysis pipeline (Sprint 1). 
-- [x] Create basic HTML/Bootstrap frontend interface. 
-- [x] Develop `/predict` API endpoint to handle text requests. 
-- [x] Implement AJAX fetch logic to update results without page reload. 
+## Key Lessons
 
-## 3. Advanced Features
+- A clear repository structure makes collaboration easier from the beginning.
+- Documenting decisions early helps the team stay aligned.
+- Visible task ownership is important for a three-person team.
 
-- [x] Upgrade AI model to `ProsusAI/finbert` to support "Neutral" sentiment. 
-- [x] Implement "Sentence Splitter" logic on the backend for granular analysis. 
-- [x] Develop dynamic opacity logic (color strength based on confidence score). 
-- [x] Create interactive floating tooltips for detailed sentence data. 
-- [x] Fix UI spacing issue where sentences were stuck together. 
+## Next Steps for Sprint 2
 
-## 4. UI/UX Polish
-
-- [x] Redesign navigation bar with modern white style and custom SVG logo. 
-- [x] Add GitHub link and icon to the navigation bar. 
-- [x] Replace default fonts with Google Fonts for better readability. 
-- [x] Add dynamic favicons (browser tab icons) matching the brand colors. 
-
-## 5. Testing
-
-- [x] Write unit tests for API routes. 
-- [x] Write unit tests for Model loader. 
-- [x] Perform manual cross-browser compatibility testing (Chrome/Edge/Mobile). 
-- [x] Generate test evidence screenshots for the Wiki. 
-
-## 6. Documentation & Deliverables
-
-- [x] Complete all documentions on the wiki.
-- [x] Optimize the `README` of the final version.
-- [x] Release the final v2.0 version.
-
+- begin implementation of core user and booking features
+- refine architecture and database design
+- continue using issues and meeting notes to track progress
+- expand documentation as features are developed
