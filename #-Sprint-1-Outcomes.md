@@ -1,5 +1,3 @@
-# Sprint 1 Outcomes
-
 ## Summary
 
 Sprint 1 focused on setting up the project environment and documenting the team's initial design direction.
